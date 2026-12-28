@@ -1,0 +1,895 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[width=155mm,height=232mm,headheight=15pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor}
+\definecolor{ink}{RGB}{17,64,84}
+\definecolor{link}{RGB}{10,91,108}
+\usepackage[colorlinks=true,linkcolor=link,citecolor=link,urlcolor=link,
+ pdftitle={Column directions and commonness for two equations in an odd number of variables},
+ pdfauthor={},pdfsubject={Arithmetic Ramsey theory}]{hyperref}
+
+\makeatletter
+\def\ps@paper{\def\@oddhead{\vbox{\hbox to\textwidth{\small\color{ink}\textsc{Column directions and commonness}\hfil\leftmark}\vskip3pt\hrule height .3pt}}\let\@evenhead\@oddhead
+\def\@oddfoot{\hfil\small\thepage\hfil}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{paper}
+\renewcommand{\sectionmark}[1]{\markboth{#1}{}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{example}[theorem]{Example}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\gh}{\widehat g}
+\newcommand{\dx}{\Delta}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\start}[1]{\clearpage\section{#1}}
+\setlength{\parindent}{1.2em}
+\setlength{\emergencystretch}{1.5em}
+\linespread{1.075}\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\noindent{\small\color{ink}\textsc{Arithmetic Ramsey theory}\hfill Anonymous preprint}\par
+\vspace{2mm}\hrule\vspace{6mm}
+\noindent{\LARGE\bfseries\color{ink}Column directions and commonness for two\\[2pt]
+equations in an odd number of variables\par}
+\vspace{4mm}
+\noindent\textbf{Abstract.}
+Given a rational system of two equations with exactly three column
+directions, we decide whether it is common over every sufficiently large
+prime field. The delicate case has two shortest equations of equal length.
+Phases on a cyclic $2$-group cancel their contributions and produce
+failure on a set of primes of positive natural density. We also give a
+fixed-field criterion for direction sizes $(r,2,1,1)$ with $r\ge3$ odd.
+For equal odd sizes we prove that finitely many systems of multiplicative
+relations describe commonness uniformly in the prime. This last description
+is existential. A Lean formalization covers the underlying fixed-field
+criterion when all even-length lists pair, together with several necessary
+conditions. The general odd-variable classification remains open here.
+
+\section{The three-direction criterion}
+A system is common if every two-colouring gives asymptotically at least
+the random density of monochromatic solutions. The precise definition
+and hypotheses follow in Section~\ref{sec:setup}. A column direction is a
+line through the origin. Killing one direction by a row combination and
+deleting the zeros gives a \emph{list}. It \emph{pairs} if its entries can
+be grouped into opposite pairs. A source list may be rescaled as a whole.
+Coverage compares convex combinations of its unsigned multiplicities with
+those available in a target. For odd targets a degree constraint is essential.
+
+\begin{theorem}[Three directions]\label{th:D}
+Let $L$ be an irredundant rational $2\times k$ system with odd $k\ge7$
+and exactly three directions. Run the following tests over $\QQ$, using
+\eqref{eq:cover} for coverage. The system is common over all sufficiently
+large prime fields if and only if the applicable test accepts.
+\begin{enumerate}
+\item If only one direction has odd size, accept precisely when its list
+pairs and covers both odd-length lists.
+\item Otherwise order the sizes $r\ge s\ge c$, all odd. Accept if all
+three lists pair. Reject if no shortest list pairs.
+\item In the remaining case exactly one shortest list pairs and both
+other lists are unpaired. Accept precisely when $r>s$ and the paired
+list covers each of the other two.
+\end{enumerate}
+\end{theorem}
+\noindent
+Rejection gives uncommonness for every sufficiently large prime except
+possibly in the last case with $r=s$. There we prove that the failing
+primes contain a subset of positive natural density. Section~\ref{sec:phase}
+proves the theorem. Sections~\ref{sec:group} and~\ref{sec:chain} strengthen
+the conclusion in subcases.
+
+\start{Systems and coverage}\label{sec:setup}
+Work over $K=\FF_p$ for an odd prime $p$, or over $\QQ$ for comparison
+across primes. We take $k$ odd, with $k\ge5$ in Sections 2--5 and $k\ge7$ elsewhere. We call $L$
+\emph{irredundant} over $K$ if it has rank two, no zero column and no
+$e_i-e_j$ in its row space for $i\ne j$. In $V=\FF_p^n$ put
+\[
+ t_L(f)=\EE_{x\in V^k:\,Lx=0}\prod_{i=1}^k f(x_i),\qquad
+ \dx=2^{k-1}\big(t_L(f)+t_L(1-f)\big)-1.
+\]
+The average is uniform over all ordered solutions, including coincidences.
+Commonness means $\dx\ge0$ for all $n\ge1$ and $f:V\to[0,1]$.
+Dimension zero follows by convexity. A strict failure lifts by projection
+to every larger dimension $N$. Colour each point independently with the
+lifted probability. On solutions with distinct coordinates the expected
+monochromatic indicator is exactly the sum of the two products. Each
+coincidence has probability $p^{-N}$ since $x_i-x_j$ maps the solution
+space onto $\FF_p^N$. Thus the error is at most $\binom k2p^{-N}$ and a
+fixed deficit persists. The converse follows by taking indicators.
+
+\paragraph{Lists.}
+For each direction $i$ choose a nonzero functional vanishing on it, apply
+it to the columns, and retain the nonzero entries as $B_i$. Write $r_i$
+for its class size and $d_i=k-r_i$ for the list length. Write $[B]$ for
+multiplicities in $H=K^\times/\{\pm1\}$. Pairing uses the original signs.
+Let $J=P\sqcup U$ index even-length lists, with $P$ paired and $U$
+unpaired. Let $I$ index odd-length lists. Thus $J$ consists of the odd
+classes and is nonempty.
+
+A set $S\subseteq J$ \emph{covers} a target $a$ if there are probability
+weights $\lambda_{j,s}$ on $S\times H$ of finite support satisfying
+\begin{equation}\label{eq:cover}
+ \sum_{j,s}\lambda_{j,s}[sB_j]\le h_a[B_a],\qquad
+ \sum_{j,s}\lambda_{j,s}d_j\le h_a d_a-\delta_a,
+\end{equation}
+where $(h_a,\delta_a)=(1,0)$ for even length and $(2,2)$ for odd length.
+The first comparison is coordinatewise. Each target gets its own weights,
+shared by both inequalities. The even degree bound follows by summing.
+
+\paragraph{Reduction.}
+A good prime is odd, preserves the stated hypotheses and direction
+partition, and allows reduction of the fixed coefficients. All but finitely
+many primes are good by the relevant minors, including those obtained by
+adjoining $e_i-e_j$. One may first clear denominators. For each source
+fix an entry $b$. Positive weight requires $s=[a'/b]$ for some target
+entry $a'$, since no mass can fall outside the target support. Here
+$[x]$ also denotes the class of one scalar. This gives a finite rational
+linear program. Excluding finitely many further primes preserves every
+signed comparison among candidate entries and hence all pairing and
+coverage tests. Lists can be formed by determinants with a column of the
+killed class. Any global rescaling of a list is harmless.
+
+\start{Fourier expansion and fixed-field results}
+\paragraph{Relation to earlier work.}
+Our setting follows Dong, Li and Zhao \cite[Definitions 1.1--1.3]{DLZ}.
+Their Question 1.12 concerns unrestricted odd $k\ge7$. Theorem~\ref{th:D}
+selects one column pattern and an explicit quantifier over primes.
+Fox, Pham and Zhao \cite[Theorem 1.4]{FPZ} characterize single equations
+by parity and pairing. Kam\v{c}ev, Liebenau and Morrison prove
+uncommonness when the girth is even and all shortest equations are
+uncommon \cite[Theorem 1.3]{KLU}. They also give a functional criterion
+using the sum of deletion terms at odd $k$ and girth $k-1$
+\cite[Lemma 4.2]{KLS}. Here girth means minimum nonzero row-space
+support size. The maximal-girth results for even $k$ in \cite{DLZ,AL}
+concern a different parity. We use the Fourier perspective of
+\cite[Sections 2--3]{DLZ}. Our tests compare different degrees, handle
+cancellation when a shortest list pairs, and, in equal degrees, transfer
+positivity between marked groups.
+
+\paragraph{Expansion.}
+Set $g=2f-1$, $m=\EE g$ and
+$\gh(\xi)=\EE_x g(x)\exp(-2\pi i\,\xi\cdot x/p)$. Put
+\[
+ E_b=\tfrac12((1+m)^b+(1-m)^b),\quad
+ D_b=\tfrac12((1+m)^b-(1-m)^b),\quad R=E_k-1.
+\]
+For $T_i=\sum_{\xi\in V\setminus\{0\}}\prod_{b\in B_i}\gh(b\xi)$,
+conjugate symmetry gives $T_i\in\RR$, and $T_j\ge0$ for $j\in P$. We have
+\begin{equation}\label{eq:exp}
+ \dx=R+\sum_{j\in J} E_{r_j}T_j+\sum_{i\in I} D_{r_i}T_i .
+\end{equation}
+Indeed, averaging the products of $1+g$ and $1-g$ leaves just even
+subsets. Fourier inversion and orthogonality keep exactly the frequencies
+$L_{1l}u+L_{2l}v$ at position $l$, for unique $u,v\in V$, with zero
+required at omitted positions. Zero multipliers yield $E_k$ before
+subtracting one. A nonzero pair must kill at least one column since
+$k$ is odd. It kills exactly one direction and equals its chosen functional
+times a unique nonzero $\xi$. At the killed positions summing the allowable
+powers of $m$ gives the displayed weights. This identity also holds for
+unbounded real $g$.
+
+\begin{theorem}[Fixed-field criterion]\label{th:base}
+For odd $k\ge5$ over $\FF_p$, commonness requires a paired list among
+the shortest members of $J$, and coverage of every $i\in I$ by $J$.
+If $P=J$, coverage of $I$ by $J$ is sufficient. In particular, for
+$|J|=1$ the two necessary conditions together are sufficient.
+\end{theorem}
+\begin{theorem}[Paired sources]\label{th:M}
+Commonness requires $P\ne\varnothing$ and coverage of every $a\in U\cup I$
+by $P$.
+\end{theorem}
+The next two sections prove these results for odd $k\ge5$. Theorem~\ref{th:base} is also proved in Lean. Theorem~\ref{th:M} uses a further argument on paper.
+
+
+\start{Why coverage is necessary}
+\paragraph{Even length.}
+If $P$ is empty, assign price $w_h=1$ to each $h\in H$. Otherwise
+suppose $a\in U$ fails coverage by $P$. Then $[B_a]$ is outside the
+convex hull of all $[sB_j]$, $j\in P$, plus the nonnegative orthant.
+Strict separation gives a nonnegative price vector making $B_a$ strictly
+cheaper than every scaled paired list. The sign follows from the
+unbounded orthant. Perturb and clear denominators to get positive
+integers $w_h$. In either case, among all scalings of all members of
+$J$, the cheapest layer contains only unpaired lists.
+
+Take $n=1$, $m=0$ and $\gh(s)=t^{w_{[s]}}\exp(i\theta_s)$ for $s\ne0$,
+with independent uniform phases on representatives and
+$\theta_{-s}=-\theta_s$. For small $t>0$ inversion gives $|g|\le1$.
+In \eqref{eq:exp} each cheapest monomial has phase average zero because
+some signed multiplicities differ. Their sum after removing the common
+power of $t$ is real, continuous and positive at zero phases. It must be
+negative somewhere. Higher powers cannot undo that sign for small $t$.
+This proves even coverage and $P\ne\varnothing$. Length comparison now
+gives the shortest-list assertion.
+
+\paragraph{Odd length.}
+A list of length one forces a coordinate to vanish. Give zero its own
+colour in dimension two. Only the zero solution is monochromatic and
+$p^{-2(k-2)}<2^{1-k}$. Otherwise every solution coordinate is uniform,
+since a failure of surjectivity in dimension one would put a singleton
+in the row space. Every odd length is now at least three.
+
+Suppose $i\in I$ fails coverage even by $J$. Separate the point
+$(2[B_i],2d_i-2)$ from the upward convex hull of $([sB_j],d_j)$,
+$j\in J$. As above take positive integer prices $(w,\ell)$. With
+$v_h=w_h+\ell$, let $M,N$ be the minimum total $v$-prices over all
+scalings of odd and even lists respectively. Thus $2M-2\ell<N$ and
+$M>2\ell$. In dimension $n=\lfloor t^{-2\ell}\rfloor$ prescribe
+\[
+ \widehat g_0(0)=m=\eta t^{M-2\ell},\qquad
+ \widehat g_0(se_h)=-t^{v_{[s]}}\quad(s\ne0,\ 1\le h\le n),
+\]
+and zero elsewhere. All odd terms are nonpositive, some odd-list sum is at most
+$-nt^M$, and even terms total $O(nt^N)$. Since $D_b\ge m$ for $b\ge1$,
+\[
+ \dx(g_0)\le\big(\tbinom k2\eta^2-\eta+o(1)\big)t^{2M-4\ell}.
+\]
+Fix $0<\eta<1/\binom k2$. The $n$ independent centred summands of
+$g_0-m$ are bounded by $B=(p-1)t^{\ell+\min w}$. For each, convexity
+bounds its exponential moment at $u$ by $\cosh(uB)\le e^{u^2B^2/2}$.
+Applying Markov to both signs at $u=1/(2nB^2)$ gives tail probability
+at most $2e^{-1/(8nB^2)}$ outside $[-1,1]$ for small $t$. By uniform
+marginals, clipping costs at most this times $O_k((2+nB)^k)$ in the
+original products, preserving negativity. Finally replace every scaled
+$U$ source by its equally scaled $P$ cover. Neither multiplicities nor
+degree increase. This proves Theorem~\ref{th:M}.
+
+\start{Sufficient bounds for mixed lists}
+Swap the colours so $0\le m<1$, the constant endpoints being immediate.
+Put $u_\xi=|\gh(\xi)|$, $\alpha=\max_{\xi\ne0}u_\xi$ and
+$A=\sum_{j\in P} E_{r_j}T_j$. Assume the conditions of
+Theorem~\ref{th:M}. For each $a\in U$ fix a cover and write
+$l_a=d_a-\sum\lambda_{j,s}d_j$. For $i\in I$ put
+$c_i=\max(1,2r_i-k)$ and $q_i=(k+c_i)/2$.
+
+\begin{proposition}\label{th:S}
+The system is common if
+\begin{equation}\label{eq:S}
+ \sum_{a\in U}(2/3)^{l_a}
+ +\frac14\left(\sum_{i\in I}\frac{r_i}{\sqrt{q_i^2-c_i^2}}\right)^2
+ \le1 .
+\end{equation}
+\end{proposition}
+\begin{proof}
+We prove $\alpha\le2/3$ in Lemma~\ref{lem:amp}. For $a\in U$, use
+$\alpha$ on the residual exponents in \eqref{eq:cover} and weighted
+H\"older on the covered ones. Scaling permutes the summation indices,
+so
+\[
+ E_{r_a}|T_a|\le\alpha^{l_a} E_{r_a}\prod_{j,s}T_j^{\lambda_{j,s}}
+ \le \alpha^{l_a} A .
+\]
+Indeed $\sum\lambda_{j,s}r_j\ge r_a$ and $\log E_x$ is convex
+by H\"older and nondecreasing for $x\ge1$ since $E_0=E_1$.
+Use Jensen and the weighted arithmetic-geometric mean inequality.
+Zero weights are omitted and a residual of size zero contributes one.
+
+For $i\in I$ use its own cover. Write
+$z=2[B_i]-\sum\lambda_{j,s}[sB_j]$ and $b=\sum_h z_h\ge2$.
+Split the squared monomial into covered and residual factors.
+Cauchy--Schwarz on their square roots, followed by H\"older, gives
+\[
+ |T_i|^2\le
+ \prod_{j,s}T_j^{\lambda_{j,s}}
+ \sum_{\xi\ne0}\prod_{h\in H}u_{h\xi}^{z_h}
+ \le\prod_{j,s}T_j^{\lambda_{j,s}}\le A/E_{c_i}.
+\]
+The middle sum is at most $\sum_{\xi\ne0}u_\xi^b\le1$ by Parseval
+and weights $z_h/b$. The last step uses $\sum\lambda r_j\ge c_i$.
+
+For $c=c_i$, $q=q_i$, $h=(k-c)/2$, direct expansion gives
+\[
+ E_k E_c-D_q^2=(1-m^2)^c E_h^2,\qquad RE_c\ge D_q^2-D_c^2 .
+\]
+The slack is $(1-m^2)^c(E_h^2-1)+E_c^2-E_c$. For positive integers
+$b$, $D_b/b$ increases weakly since its coefficient at odd power $a$
+is $\binom{b-1}{a-1}/a$. Hence $r_i\le q$ implies
+$D_{r_i}\le (r_i/q)D_q$ and $D_c\le(c/q)D_q$. Consequently
+\[
+ D_{r_i}|T_i|\le r_i\sqrt{RA}/\sqrt{q^2-c^2}.
+\]
+Inequality \eqref{eq:S} now makes the lower bound from \eqref{eq:exp}
+a nonnegative quadratic form in $\sqrt R,\sqrt A$.
+\end{proof}
+
+\noindent
+To finish Theorem~\ref{th:base}, suppose $P=J$. If $I$ is empty the
+result is immediate. Otherwise $C=\sum_{j\in J}r_j<k$ satisfies
+$c_i\le C$ by coverage. Thus $\sqrt{q_i^2-c_i^2}\ge(k-C)/2$.
+Since $\sum_{i\in I}r_i=k-C$, \eqref{eq:S} follows.
+
+\start{Cancellation on a cyclic quotient}\label{sec:phase}
+\begin{proof}[Proof of Theorem~\ref{th:D}]
+The unique odd class case follows from Theorem~\ref{th:base} and reduction.
+For three odd sizes choose bases so the columns are on the horizontal,
+vertical and diagonal lines with scalar lists $X,Y,Z$ of lengths $r,s,c$.
+Indeed the third line has two nonzero coordinates in the first two
+directions, which can be rescaled separately. The lists are
+\[
+ A=(Y,Z),\qquad B=(X,Z),\qquad C=(X,-Y).
+\]
+Write $\partial$ for the additive signed count, with a free generator
+for each opposite pair and opposite signs for its two entries. Then
+$\partial C=\partial B-\partial A$. Thus two pairings imply three.
+The all-paired and no-shortest-pair cases follow from
+Theorem~\ref{th:base}. When $r>s$ and only $A$ pairs, coverage is
+necessary by Theorem~\ref{th:M} and sufficient by \eqref{eq:S} since
+the two excess lengths $r-s,r-c$ are at least two and $2(2/3)^2<1$.
+These tests work directly over each fixed field and stabilize by reduction.
+
+Now $r=s$ and, relabelling if necessary, only $A$ pairs. Write
+$p-1=2^a m_0$ with $m_0$ odd. Project $\FF_p^\times$ by $\pi$ to its
+cyclic quotient $H_2$ of order $2^a$ with involution $\eps=\pi(-1)$.
+Suppose $\pi B$ is unpaired. On real functions satisfying
+$\theta(\eps x)=-\theta(x)$ consider
+\[
+ (D\theta)(x)=\sum_{b\in B}\theta(x\pi(b)).
+\]
+This operator is invertible. If the projected entries are powers $e_b$
+of a generator, $0\le e_b<2^a$, its complex eigenvalues on this
+subspace are $\sum_b z^{e_b}$ with $z$ running over the primitive
+$2^a$-th roots (the odd characters). A zero would force divisibility of
+the integer polynomial by $z^{2^{a-1}}+1$. Its remainder compares the two
+halves of the multiplicity vector and vanishes exactly for a pairing.
+
+Solve $D\theta=\pm\pi_{\rm circ}$, prescribing opposite signs on each
+pair, where $\pi_{\rm circ}$ is the circular constant. In dimension one
+set $\gh(0)=0$ and $\gh(\xi)=\rho\exp(i\theta(\pi(\xi)))$ otherwise,
+$0<\rho<1/p$. Inversion gives a real bounded test. Since
+$\partial C=\partial B$, both products are negative real for each base
+frequency. The positive $A$ cancels $B$ exactly, leaving
+$\dx=-(p-1)\rho^{2r}$.
+
+To obtain such primes, let $q_j$ be the distinct rational primes in
+the entries of $B$ (including denominators). By Perucca
+\cite[Theorem 1]{Per}, any prescribed nonnegative values
+$v_2(\operatorname{ord}_p q_j)=n_j$ occur simultaneously on a set of
+positive natural density. Indeed the tuple generates a Zariski dense
+subgroup of the split torus. Distinct Laurent monomials take distinct
+values there by unique factorization, so the Vandermonde matrix on
+successive powers precludes any vanishing polynomial on the subgroup.
+The required component is the whole torus and contains a tuple of
+roots of unity of respective orders $2^{n_j}$ over $\overline{\QQ}$.
+
+For each ratio of distinct absolute values in $B$ write $\prod q_j^{u_j}$.
+Choose $D_0>2+\max_{u_j\ne0}v_2(|u_j|)$ over these ratios and set
+$n_j=jD_0$, starting at $j=1$. The nontrivial factors have distinct
+projected orders $2^{n_j-v_2(|u_j|)}$. The largest survives in the
+product since all other factors lie in the subgroup of half that order.
+No ratio projects to $1$ or $\eps$. If no comparison is
+needed this is automatic. Thus the imbalance survives, as required.
+\end{proof}
+
+
+
+\start{An exact four-direction test}\label{sec:four}
+\begin{theorem}\label{th:four}
+Suppose there are exactly four directions of sizes $(r,t,1,1)$ with
+$r$ odd, $t$ even and $r+t+2=k\ge7$. Call the lists for the two
+displayed singleton classes $B,C$, the list for the $r$-class $A_0$,
+and the list for the $t$-class $V_0$. Assume at least one of the following.
+\begin{enumerate}
+\item $t=2$.
+\item $B,C$ both pair or both fail to pair.
+\item $A_0$ alone covers $V_0$.
+\end{enumerate}
+Then $L$ is common over $\FF_p$ if and only if $P\ne\varnothing$ and
+$P$ covers every member of $U\cup I$. The same tests over $\QQ$
+decide eventual commonness under the corresponding hypotheses.
+\end{theorem}
+\noindent
+Here and below \emph{eventual} means for every sufficiently large prime.
+In particular the theorem covers the whole family $(r,2,1,1)$ for odd
+$r\ge3$. We first supply the amplitude estimate needed for both
+Proposition~\ref{th:S} and this theorem.
+
+\begin{lemma}\label{lem:amp}
+For real $|g|\le1$ of mean $m$ in positive dimension,
+\[
+ \alpha\le\frac{1}{p\sin(\pi/(2p))}\le\frac23,\qquad
+ \alpha^2\le4/\pi^2+m^2 .
+\]
+\end{lemma}
+\begin{proof}
+A nontrivial character gives $p$ equally sized fibres. Replace $g$ by
+its averages on them. Project the resulting weighted root sum onto its
+own direction. Without a mean constraint the maximum uses signs according
+to the two semicircles. Summing the consecutive roots on the positive
+arc and doubling gives modulus $\csc(\pi/(2p))$ before division by $p$.
+The bound decreases with $p$ by monotonicity of $\sin x/x$ on $(0,\pi/2)$.
+For $|m|\ge1/p$, use $\csc^2 x=1+\cot^2 x\le1+x^{-2}$.
+
+For $|m|\le1/p$, transfer weight from lower to higher projections at fixed
+sum. An optimum assigns $1$ to the top $(p-1)/2$, $-1$ to the bottom
+$(p-1)/2$, and $pm$ to the median. Break ties by a limiting rotation.
+The two blocks are contiguous arcs adjacent to the median on opposite
+sides. Rotate the median root to $1$. The difference of the two arc sums
+is purely imaginary of modulus
+$2\sum_{j=1}^{(p-1)/2}\sin(2\pi j/p)=\cot(\pi/(2p))$ by geometric
+summation. Adding $pm$ and dividing by $p$ proves the claim.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:four}, first part]
+Assume the necessary tests pass. The shortest even length is $t+2$,
+and $V_0$ has odd length $r+2$. Thus $t+2\le2r+2$, ruling out $r=1$
+since $k\ge7$. Now $A_0$ is uniquely shortest among even lists and
+pairs. If both long lists pair, Theorem~\ref{th:base} applies. If neither
+pairs, only $A_0$ can supply the odd target. In the remaining case we
+need the same short-source property, which is assumed in case 3.
+We prove it next for case 1.
+\renewcommand{\qedsymbol}{}\end{proof}
+
+\start{Controlling the longer lists}
+\begin{proof}[Proof of Theorem~\ref{th:four}, conclusion]
+For $t=2$ with just one paired long list write the columns as
+$(x_i,0),(0,a),(0,b),(w,c),(z,d)$, all displayed scalars nonzero.
+Then $A_0=(a,b,c,d)$ and the two long lists can be scaled to
+\[
+ ((x_i)_i,-wa/c,-wb/c,z-wd/c),\qquad
+ ((x_i)_i,-za/d,-zb/d,w-zc/d).
+\]
+If $c=-d$ then $a=-b$, and deleting the two cancelling middle entries
+leaves identical lists, a contradiction. Thus arrange $a=-c,b=-d$
+and, by swapping singleton labels if needed, take the first list paired.
+For $h=d/c$, its extra entries are $w,wh,z-wh$. The entry $wh$ cannot
+pair with either neighbour since $h\ne-1$ and $z\ne0$. Some $x_i=-wh$.
+Hence $V_0=((x_i)_i,w,z)$ contains the classes of $w,wh$, counting
+both occurrences even when equal modulo sign. Scaling $A_0$ by $w/c$
+therefore suffices in \eqref{eq:cover}.
+
+Set $S=T_{A_0}$. The proof of Proposition~\ref{th:S} gives
+$|T_{V_0}|^2\le S$. If both long lists are unpaired, each costs at most
+$\alpha^{r-1}S$. If only $B$ is unpaired and its cover assigns mass
+$\lambda$ to $A_0$, then
+\[
+ |T_B|\le(\alpha^{r-1}S)^\lambda T_C^{1-\lambda}
+ \le\max(\alpha^{r-1}S,T_C).
+\]
+Thus $\dx\ge R+(E_r-2\alpha^{r-1})S-D_t\sqrt S$. It suffices that
+$D_t^2\le4R(E_r-2\alpha^{r-1})$ with nonnegative quadratic coefficient.
+For $r\ge5$ this coefficient is at least $(49/81)E_r$. Using the scalar
+estimate of Section 5 with $c=r$, $q=r+1+t/2\ge t$, for $m>0$ we get
+\[
+ \frac{D_t^2}{4RE_r}\le\frac{t^2}{(t+2)(t+2+4r)}\le\frac13
+\]
+by $t\le2r$. At $m=0$ the linear term vanishes. For $r=3$,
+$E_3-2\alpha^2\ge1-8/\pi^2+m^2>0.18+m^2$. The coefficients of
+$100R(0.18+m^2)-25D_t^2$ starting at $m^2$ in steps of two are
+\[
+\begin{array}{c|rrrrrr}
+t & 2 & 4 & 6 & 8 & 10 & 12\\\hline
+2 & 278&2730&3626&700&0&0\\
+4 & 248&5068&13712&8562&900&0\\
+6 & 90&5440&29516&43170&15798&1100
+\end{array}
+\]
+which proves the claim. Reduction gives the rational assertion.
+\end{proof}
+
+\paragraph{A further sufficient condition.}
+For sizes $(r,1^s)$ with $r\ge3$ odd and $s\ge4$ even, assume the short
+list pairs at one unsigned class and $s(2/3)^{r-3}\le4$. Then $L$ is
+common. Indeed, take the large direction horizontal and singleton columns
+$(a_i,b_i)$ with $b_i=\pm b$. Killing singleton $i$ leaves, up to sign,
+$b(a_j/b_j-a_i/b_i)$ for $j\ne i$. At least three distinct differences
+give two different unsigned classes. Those two factors cost at most $1/4$
+by Parseval including their negatives. Bound $r-3$ further factors by
+$2/3$. H\"older sums the remaining $s$ factors to at most
+$\sum_{\xi\ne0}u_\xi^s$, the short-list term before its weight $E_r\ge1$.
+This absorbs all $s$ long lists.
+
+\start{Equal odd class sizes}\label{sec:group}
+Suppose all $q$ directions have the same odd size $r$, so $q$ is odd
+and $d=k-r$ is even. Normalize each list by its first entry, in any
+fixed ordering, and denote the entries by $b_{ij}$.
+\begin{theorem}\label{th:H}
+For fixed $q,r$ there is a finite family of systems of equations
+\begin{equation}\label{eq:relations}
+ \prod_{i,j} b_{ij}^{a_{ij}}=(-1)^e,\qquad a_{ij}\in\ZZ,\quad e\in\{0,1\},
+\end{equation}
+such that over every odd prime field commonness is equivalent to satisfying
+all equations of at least one system. For a fixed rational input,
+commonness at infinitely many good primes implies commonness at every
+good prime. A single failure at a good prime implies eventual failure.
+\end{theorem}
+This includes distinct directions ($r=1$). With determinant representatives,
+clearing denominators gives a finite union of relatively closed algebraic
+sets on the given stratum. We do not obtain an algorithm listing the family.
+
+\paragraph{Reduction to one orbit.}
+Let $G$ be the subgroup of $\FF_p^\times$ generated by
+$\eps=-1$ and the normalized entries. On functions $z:G\to\CC$ with
+$z(\eps x)=\overline{z(x)}$, set
+\[
+ Q_G(z)=\sum_{x\in G}\sum_{i=1}^q\operatorname{Re}
+          \prod_{j=1}^d z(xb_{ij}).
+\]
+Commonness is equivalent to $Q_G\ge0$ on all these functions. Indeed
+\eqref{eq:exp} becomes $R+E_r\sum_i T_i$ and each list may be rescaled
+independently by reindexing. The nonzero frequencies split into free
+$G$-orbits. Each contributes one copy of $Q_G$. Conversely place a
+negative example on $G\subset\FF_p^\times$ in dimension one with all
+other coefficients, including the mean, zero. Scaling it down preserves
+the sign by homogeneity and makes the inverse transform bounded by one.
+Thus the fixed-prime question reduces to real polynomial nonnegativity
+in $|G|$ real variables, decidable by real quantifier elimination.
+
+\paragraph{Lifting a negative example.}
+Use the same test on finitely generated abelian groups with marked
+entries and an involution $\eps\ne1$, restricting to finite support.
+Call the group positive if the test is always nonnegative. Let
+$\psi:G\to H'$ be a surjection respecting the markings. Choose a
+section $\sigma$ with $\sigma(\eps h)=\eps\sigma(h)$, possible by
+pairing the elements of $H'$. In the kernel $K$ take boxes $A_N$ given
+by $[-N,N]$ in each free coordinate times the whole torsion subgroup.
+For a finitely supported test $z$ on $H'$ put
+\[
+ z_N(\sigma(h)a)=z(h)\mathbf1_{A_N}(a)\qquad(a\in K).
+\]
+This respects conjugation. Only finitely many base elements $h$ can
+contribute. For each list their kernel coordinates are restricted by
+translations by $\sigma(h)b_{ij}\sigma(hb_{ij})^{-1}$, a fixed finite
+set of shifts. Each intersection has size $(1+o(1))|A_N|$.
+Hence $Q_G(z_N)/|A_N|\to Q_{H'}(z)$. In particular positivity passes to
+quotients in which the involution survives.
+
+\start{Finite relations and effective tests}
+\begin{proof}[Completion of Theorem~\ref{th:H}]
+A negative test of support $S$ descends unchanged to any marked quotient
+injective on $W=S\cup\bigcup_{i,j}Sb_{ij}^{-1}$. Transfer its values on
+$S$ and set it to zero elsewhere. Every possible contributing base is
+an inverse translate of a support element. Injectivity on $W$ preserves
+exactly which such bases agree and therefore every factor at each base.
+
+Start with $F=\ZZ^{qd}\times C_2$, marking each entry separately and
+the last generator as $\eps$. At a node $F/N$ discard the branch if
+$\eps=1$. Stop at a positive node. Otherwise choose a negative test
+and branch over all identifications of two distinct elements of its $W$.
+Every positive quotient must make one of them. Along every branch $N$
+strictly increases. The ascending chain condition for subgroups of a
+finitely generated abelian group rules out infinite paths. Finite branching
+then makes the tree finite. Each positive leaf gives the relations on
+its path in the form \eqref{eq:relations}. Positivity passes to all its
+admissible quotients, and every positive quotient occurs below some such
+leaf. Testing positivity at infinite nodes was an existence step.
+
+For rational input take the group generated by the same markings in
+$\QQ^\times$. Its reductions surject onto the corresponding marked groups
+at all good primes. Every normalized entry is a unit there by the
+determinant description. Positivity passes down. A finite negative witness
+descends at all but finitely many primes by injectivity on $W$.
+This proves both assertions on primes.
+\end{proof}
+
+\paragraph{Box estimates.}
+Let $\gamma$ be the infimum of $Q_G(z)/\sum|z|^d$ over nonzero
+finitely supported tests. Restricting to a finite nonempty $A$ with
+$\eps A=A$ gives $\gamma_A$. For $a_i=|\bigcap_j A b_{ij}^{-1}|/|A|$,
+\[
+ \gamma_A-\sum_i(1-a_i)\le\gamma\le\gamma_A .
+\]
+Indeed restrict any test to each translate $yA$, translate back and sum
+the local bounds. After division by $|A|$ the norm term is unchanged
+and each list contribution is weighted by $a_i$. H\"older bounds its
+absolute value by $\sum|z|^d$. Growing full torsion boxes make the error
+tend to zero. Local polynomial tests certify either strict sign in finite
+time, with no stopping guarantee at zero.
+
+\paragraph{A parity obstruction.}
+In the binary space $G/\langle\eps,G^2\rangle$ let $v_i$ be the image of
+$\prod_j b_{ij}$. Positivity gives $S(u)=\sum_i(-1)^{u(v_i)}\ge1$ for
+each linear form $u$. Use the real character on growing symmetric boxes. Each list contributes
+its sign in the limit after division by box size, by even $d$ and the
+intersection estimate above. The sum is odd since $q$ is odd. The average counts zero
+vectors. It exceeds one since $S(0)=q>1$. If exactly two vanish then
+$S-1$ has mean one and is nonnegative. Its nontrivial Fourier coefficients
+are multiplicities, hence zero or one. Those equal to one, including the
+trivial coefficient, form a subgroup since the characters must be one
+on the support. Its order is $S(0)-1=q-1$ by inversion. Thus for $q=7$
+at least three products vanish in the binary space.
+
+
+\start{Two quartics and a sextic}\label{sec:chain}
+We return to the exceptional branch of Theorem~\ref{th:D}.
+When all three sizes agree, Theorem~\ref{th:H} already turns the
+positive-density obstruction into eventual failure. The next result does
+so for part of the unequal case. Normalize the diagonal column to $(1,1)$
+in the notation of Section~\ref{sec:phase}.
+
+\begin{theorem}\label{th:T}
+For a rational system with direction sizes $(3,3,1)$ suppose just one short list pairs. Write
+it as $A=(1,-1,d,-d)$ with $d>0$, and put $B=(1,x_1,x_2,x_3)$.
+Then $L$ is eventually uncommon if $d\ne1$, or if the subgroup of
+$\QQ_{>0}$ generated by the absolute values in $B$ has rank at most one.
+\end{theorem}
+
+\paragraph{Edge decomposition.}
+At mean zero the three terms have coefficient one. The sextic monomial
+from $C$ is the $B$ monomial times $|\gh(d\xi)|^2$, since
+$Y=(-1,d,-d)$. If $d\ne1$ and $B$ fails coverage by $A$ over $\QQ$,
+Theorem~\ref{th:M} and reduction finish the proof. Otherwise, for $d\ne1$,
+the quartic coverage is an equality of vectors by equal length. Assign
+edge $\{u,du\}$ twice the weight of scaling by $u>0$. At each vertex
+the incident sum is the integer multiplicity in $[B]$. The finite
+positive-weight graph is a union of paths, since multiplication by $d$
+has infinite order. Removing end edges successively forces integer
+weights. Their sum is two. Thus with repetition allowed,
+\[
+ \{|b|:b\in B\}=\{u,du,v,dv\}.
+\]
+
+\paragraph{Phase prescription.}
+First work with finite support on $\QQ^\times$, writing
+$z(s)=a_s\exp(i\theta_s)$ for $s>0$ and $z(-s)=\overline{z(s)}$.
+Use the same sums $T_A,T_B,T_C$ over rational nonzero bases with
+$z$ in place of $\gh$. At all positive bases $s$ where the $B$ product
+is nonzero, prescribe
+\[
+ \sum_{b\in B}\operatorname{sgn}(b)\theta_{s|b|}=\pi .
+\]
+These finitely many real equations are consistent. View the positive
+rationals involved as Laurent monomials via prime factorization. The rows
+are distinct monomial multiples of the same nonzero signed multiplicity
+polynomial, nonzero because $B$ does not pair. Their independence follows
+by cancellation in a Laurent polynomial domain. All entries of each
+such row correspond to supported frequencies. Thus both unpaired terms
+are negative wherever nonzero.
+
+\paragraph{One geometric progression at a time.}
+For $d\ne1$ put $t=v/u\ge1$ by interchanging the two edges, and let
+$e_s=a_sa_{ds}$. Changing the base to $s/u$ in the last two products gives
+\[
+ \frac{T_A+T_B}{2}=\frac12\sum_{s>0}(e_s-e_{ts})^2,\qquad
+ \frac{T_C}{2}=-\sum_{s>0}a_{(d/u)s}^2 e_s e_{ts}.
+\]
+For $t=1$ take small equal amplitudes on $\{1,d,d/u\}$ and zero
+elsewhere. The first sum vanishes and the second is strictly negative.
+
+\start{A bounded test after reduction}
+\begin{proof}[Completion of Theorem~\ref{th:T}]
+For $t>1$ retain the distinct cosets of $\langle t\rangle$ containing
+$1,d,d/u$, with one representative $h$ per coset. For large $N$ take
+\[
+ a_{ht^j}=\rho\,\phi(j/N),\qquad
+ \phi(x)=\max(0,1-|x|),\qquad \rho=N^{-3/4},
+\]
+with zero elsewhere. A fixed multiplier between retained cosets shifts
+indices by a fixed integer. Thus $e_s-e_{ts}=O(\rho^2/N)$ on $O(N)$
+possible bases and the positive cost is $O(\rho^4/N)$. At $s=t^j$
+with $|j|\le N/4$ all six amplitudes in the second sum are at least
+$\rho/2$ for large $N$. The gain is at least a constant times $N\rho^6$,
+which dominates since $N^2\rho^2\to\infty$.
+
+For $d=1$ and rank one, take a generator $t>1$ and use just its powers
+with the same profile. Write the four absolute values in $B$ as
+$t^{b_l}$. Reindexing the fourth powers, $(T_A+T_B)/2$ is the sum over
+$j$ of
+\[
+ \tfrac14\sum_{l=1}^4 y_l^4-\prod_{l=1}^4 y_l,\qquad
+ y_l=a_{t^{j+b_l}}.
+\]
+This polynomial and its gradient vanish on the diagonal. After dividing
+the inputs by $\rho$ their differences are $O(1/N)$ and the Hessian is
+bounded on the unit cube. The same $O(\rho^4/N)$ bound and central
+negative gain follow. At rank zero a single pair $\pm1$ suffices.
+
+For fixed $N$ reduce the signed support and all inverse translates by
+list entries, excluding primes of undefined reduction, zero or collision
+of distinct rationals. Exactly the same monomials survive, by the base
+argument of Section 10. In the bounded-size cases choose amplitudes
+with total mass below one. For growing supports let $g_0$ be the real
+inverse transform on $\FF_p$, with zero mean. Split each progression by
+index modulo a fixed $D$ with $t^D>42$. Within one subprogression,
+40 signed terms sum to zero only by opposite pairs. After cancelling
+opposites, any copies of the largest magnitude have the same sign and
+even one outweighs all smaller terms together. Exclude also the finitely
+many primes introducing new such relations for this $N$.
+
+By orthogonality the fortieth moment for each real subsum has only
+$O(N^{20})$ contributing tuples, each bounded by $\rho^{40}$. The number
+of subsums is fixed. The power mean inequality gives
+$\EE|g_0|^{40}=O(N^{20}\rho^{40})=O(N^{-10})$ without independence.
+Every solution coordinate is uniform. Since $\|g_0\|_\infty=O(N^{1/4})$,
+clipping to $[-1,1]$ changes the original seven-factor score by
+$O(N^{-10+7/4})=o(N\rho^6)$, even if the mean changes. Choose $N$
+large once, then take all sufficiently large primes.
+\end{proof}
+
+\noindent
+For $d=1$ and ranks two or three this argument gives no eventual
+failure assertion. A comparable box of rank $b$ would require
+$\rho^2=O(N^{-b})$ by Parseval, losing the strict advantage
+$N^2\rho^2\to\infty$.
+
+\start{Finite examples and remaining cases}
+\paragraph{A fixed-prime phase test.}
+In the setting of the two quartics, work directly over $\FF_p$ and let
+$G$ be generated by $-1,d$ and the entries of $B$. Take one representative
+of each pair $\{s,-s\}$ in $G$. Form the integer matrix
+\[
+ M_{s,h}=\#\{b\in B:sb=h\}-\#\{b\in B:sb=-h\}.
+\]
+If its real image contains an integer vector with every entry odd,
+the system is uncommon. Indeed solve for those phases in units of $\pi$
+and extend antisymmetrically. Put an equally small amplitude on all of
+$G$ and zero elsewhere. Each list contains $1$, so bases outside $G$
+contribute nothing. On $G$ the two quartics cancel and the sextic is
+strictly negative. This test can be implemented using a rational basis
+of the left kernel and integer linear equations after writing the vector
+as $\mathbf1+2v$, $v$ integral. Failure of the test is inconclusive.
+
+\begin{example}[Exact cancellation]\label{ex:23}
+At $p=23$ take $X=(2,3,6)$, $Y=(-1,2,-2)$ and $Z=(1)$ as in
+Section~\ref{sec:phase}. For the quadratic character $\chi$ put
+$\gh(0)=0$ and $\gh(s)=(1+i\chi(s))/64$ otherwise. Since $-1$ is a
+nonsquare this has conjugate symmetry, and $22\sqrt2/64<1$.
+All of $1,2,3,6$ are squares. Thus each $B$ product is $-4/64^4$,
+each $A$ product is $4/64^4$, and $\dx=-22\cdot8/64^6=-11/4294967296$.
+Theorem~\ref{th:T} applies over $\QQ$ since $d=2$.
+\end{example}
+
+\begin{example}[One prime suffices in equal degrees]\label{ex:13}
+Take the columns
+\[
+ (1,0),\ (-1,-1),\ (1,2),\ (-1,-3),\ (1,4),\ (-1,-7),\ (0,1).
+\]
+They remain distinct in direction at $p=13$. Here $\chi(-1)=1$.
+Applying $\chi$ to the products of the six nonzero determinants against
+each column in turn gives $(1,1,-1,-1,-1,-1,1)$. For $g=\chi$ extended
+by zero, $\gh(s)=\chi(s)\gh(1)$ at nonzero $s$ by substitution,
+and $\gh(1)$ is real of modulus $13^{-1/2}$ by Parseval.
+Thus $\dx=-12/2197$. Theorem~\ref{th:H} yields eventual uncommonness.
+\end{example}
+
+\begin{example}[Mixed pairing]
+Over $\FF_5$ take three copies of $(1,0)$, two of $(0,1)$ and the
+columns $(-1,-1),(1,-1)$. The short even list is $(1,1,-1,-1)$.
+Both long lists are unpaired, with five entries in the unsigned class
+of $1$ and one in the other class, using the scaling of Section 8.
+The odd list lies wholly in the first class. The short list alone covers
+all three, so Theorem~\ref{th:four} gives commonness.
+\end{example}
+
+\paragraph{Seven variables.}
+Among partitions of seven with at least two parts, $(6,1)$ forces zero.
+For $(5,2)$ and $(5,1,1)$ a shortest list of length two cannot pair by
+irredundancy. For $(4,2,1)$ and $(4,1,1,1)$ a target of length three
+faces only sources of length six. The unique odd class test handles
+$(4,3),(3,2,2),(2,2,2,1)$. Theorems~\ref{th:D} and~\ref{th:four}
+add $(3,3,1)$ and $(3,2,1,1)$. This leaves no explicit uniform decision
+here for $(3,1^4),(2^2,1^3),(2,1^5),(1^7)$. These counts concern
+eventual commonness by partition and give no estimate of the proportion
+of matrices decided.
+
+For $t>2$ a single paired long list in Theorem~\ref{th:four} may require
+a separate analysis when short-only coverage of the odd target fails.
+More generally, we have no converse to Theorem~\ref{th:M} in full
+generality and no explicit list of the positive leaves even for seven
+distinct directions.
+
+\start{Why both constraints matter}
+Write $E=(1,0)$, $V=(0,1)$ and $W=(1,1)$. Use $P(v)$ here for the
+two columns $v,-v$ and exponents for repetition of blocks. For a paired
+source call one unsigned entry from each opposite pair its \emph{half-list}.
+For an odd target, dividing \eqref{eq:cover} by two gives the target's
+own unsigned multiplicities as capacities and its length minus one as
+the bound on mean half-length.
+
+\begin{example}[Mixing scales]
+Let $u\ge2$. Over $\QQ$ or for $p>4u$, take the $4u+1$ columns
+\[
+ P(E)^u,\quad P(V),\quad 2W,3W,\ldots,2uW.
+\]
+The unique odd class is diagonal and its half-list consists of $u+1$
+copies of $[1]$. Killing $E$ gives two copies of $[1]$ and one each of
+$[2],\ldots,[2u]$. No single scaling fits. Assign mass $2/(u+1)$ to
+$[1]$ and $1/(u+1)$ to each of $u-1$ other positions. This fits, and
+fewer positions cannot have capacity $u+1$. Killing $V$ gives $2u$
+copies of $[1]$ among the entries, so one scaling suffices there.
+The degree bounds are $2u$ and $4u-2$, both at least $u+1$.
+Theorem~\ref{th:base} therefore proves commonness over the stated fields
+of positive characteristic.
+\end{example}
+
+\begin{example}[Incompatible weights]
+Over $\QQ$ or for $p\ge11$, take
+\[
+ P(E)^2,\quad P(2E),\quad 2V,\quad P(2V),\quad Z=(2,-4),\quad D=(-2,2).
+\]
+The sole odd-length target uses $y/2$ to kill the horizontal direction,
+giving capacities $(4,1)$ at $[1],[2]$ and half-length bound four.
+All three even lists pair, as seen directly using the following forms.
+\begin{center}
+\begin{tabular}{@{}cccc@{}}
+\toprule
+Killed direction & Form & Half-list counts & Half-length\\
+\midrule
+$V$ & $x$ & $(2,2)$ & 4\\
+$Z$ & $x+y/2$ & $(4,1)$ & 5\\
+$D$ & $x+y$ & $(2,3)$ & 5\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each source uses both positions. No other scaling is possible within
+the target, since swapping them would require $4=\pm1$. The second row
+passes capacity and the first passes degree. Degree forces all mass onto
+the first, violating the second capacity. Hence the system is uncommon
+for every $p\ge11$. By \eqref{eq:exp} no mean-zero test can witness this,
+since every surviving list then pairs.
+\end{example}
+
+\noindent
+Both constructions have rank two, no zero columns and minimum nonzero
+row support at least three. This verifies irredundancy without a further
+test on pairs of coordinates.
+
+
+\clearpage
+\linespread{1.0}\selectfont
+\section{Proof status and reproducibility}
+The paper proofs are independent of the computations. The formal supplement
+takes two rows over $\ZZ/p\ZZ$ and an
+explicit predicate \texttt{Two.Admissible} with $p>2$, prime instance,
+odd $k\ge5$, rank two, nonzero columns and the row-space exclusion.
+The type of solutions retains ordered tuples. The universal quantifier
+in \texttt{Two.IsCommon} ranges over all positive dimensions.
+The formal scaling convention uses inverse shifts, which permute the
+same set of weights.
+
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Lean declaration & Statement covered\\
+\midrule
+\texttt{Two.necessity}, \texttt{Two.failure} & All $J$ allowed for $I$, strict failure witness\\
+\texttt{Two.shortest\_paired} & Some minimum-length member of $J$ pairs\\
+\texttt{Two.paired\_iff} & Equivalence when $P=J$\\
+\texttt{Two.unique\_iff} & Equivalence for $|J|=1$, including pairing\\
+\texttt{Two.singleton\_bad} & Failure in dimension two for a singleton list\\
+\bottomrule
+\end{tabular}
+\end{center}
+Lean uses finite phase cancellation and an exponential tail estimate.
+The reduction between primes, the passage to asymptotic colourings,
+Theorem~\ref{th:M} in its strengthened form, the mixed-list bounds,
+and the three-direction, four-direction and equal-size results are outside
+this formal claim. A clean build of 39 modules with cached dependencies
+used Lean 4.38.0-rc1. The 202 named theorems and lemmas depend only on
+axioms from \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}.
+The exported declarations passed replay with the same toolchain.
+The finite examples and regression scripts do not certify general results.
+
+\paragraph{Use of AI.}
+AI systems contributed to the mathematical development, proof construction,
+Lean code, experimental checks and internal review. OpenAI Codex prepared
+this English manuscript from AI-assisted research notes, checked references,
+and ran the build and verification scripts. The formal development records
+two proof bodies supplied by Gemini (\texttt{gemini-helium-medium}) for
+\texttt{Two.odd\_rest} and \texttt{Two.slope\_zero}. Both are checked
+by Lean. We make no claim of human verification or peer review.
+
+\begingroup
+\begin{thebibliography}{KLM2}
+\raggedright\setlength{\itemsep}{1pt}
+\bibitem[AL]{AL} D. Altman and A. Liebenau.
+On the uncommonness of minimal rank-2 systems of linear equations.
+\arx{2404.18908}.
+\bibitem[DLZ]{DLZ} D. Dong, A. Li and Y. Zhao.
+Uncommon linear systems of two equations. \arx{2404.17005v2}.
+\bibitem[FPZ]{FPZ} J. Fox, H. T. Pham and Y. Zhao.
+Common and Sidorenko linear equations. \arx{1910.06436v2}.
+\bibitem[KLM1]{KLU} N. Kam\v{c}ev, A. Liebenau and N. Morrison.
+On uncommon systems of equations. \arx{2106.08986v3}.
+\bibitem[KLM2]{KLS} N. Kam\v{c}ev, A. Liebenau and N. Morrison.
+Towards a characterisation of Sidorenko systems. \arx{2107.14413v3}.
+\bibitem[Per]{Per} A. Perucca.
+On the reduction of points on abelian varieties and tori. \arx{0909.4806v1}.
+\end{thebibliography}
+\endgroup
+\end{document}
